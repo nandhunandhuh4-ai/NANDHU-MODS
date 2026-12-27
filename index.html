@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NANDHU MODS</title>
+<style>
+body{font-family:Arial,sans-serif;background:#111;color:#fff;margin:0;padding:20px}
+h1{text-align:center;color:#ff2222}
+p{text-align:center}
+input{width:100%;padding:12px;border-radius:10px;border:0;margin:15px 0;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
+.card{background:#222;padding:15px;border-radius:15px;text-align:center}
+.card img{width:100%;border-radius:10px;background:#333;min-height:100px}
+button{background:#ff2222;color:#fff;border:0;padding:10px 15px;border-radius:10px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>🚌 NANDHU MODS</h1>
+<p>Kerala Bus Liveries Download</p>
+<input id="search" placeholder="Search KSRTC, Komban...">
+<div class="grid" id="list"></div>
+<script>
+const liveries=[
+{name:"KSRTC Super Fast",img:"ksrtc.png",file:"ksrtc.png"},
+{name:"Komban",img:"komban.png",file:"komban.png"},
+{name:"Oneness",img:"oneness.png",file:"oneness.png"},
+{name:"Kallada",img:"kallada.png",file:"kallada.png"}
+];
+function show(data){
+document.getElementById("list").innerHTML=data.map(x=>`
+<div class="card">
+<img src="${x.img}" alt="${x.name}">
+<h3>${x.name}</h3>
+<a href="${x.file}" download><button>Download</button></a>
+</div>`).join("");
+}
+show(liveries);
+document.getElementById("search").oninput=e=>{
+show(liveries.filter(x=>x.name.toLowerCase().includes(e.target.value.toLowerCase())));
+};
+</script>
+</body>
+</html>
